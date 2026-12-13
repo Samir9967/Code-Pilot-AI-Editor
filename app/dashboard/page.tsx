@@ -1,3 +1,4 @@
+export const instant = false;
 import EmptyState from '@/components/ui/empty-state';
 import { deleteProjectById, duplicateProjectById, editProjectById, getAllPlaygroundForUser } from '@/features/dashboard/actions';
 import AddNewButton from '@/features/dashboard/components/add-new-button'
