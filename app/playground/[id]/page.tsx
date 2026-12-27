@@ -1,16 +1,43 @@
 "use client";
 import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { useParams } from "next/navigation";
-import React from "react";
+import React, { useCallback } from "react";
 import { Separator } from "@/components/ui/separator";
 import { UsePlayground } from "@/features/playground/hooks/usePlayground";
+import TemplateFileTree from "@/features/playground/components/template-file-tree";
+import { useFileExplorer } from "@/features/playground/hooks/useFileExplorer";
+import { TemplateFile, TemplateFolder } from "@/features/playground/types";
+import { findFilePath } from "@/features/playground/lib";
 
 const Page = () => {
   const { id } = useParams<{ id: string }>();
-  const {playgroundData, templateData, isLoading, error, saveTemplateData} = UsePlayground(id)
+  const { playgroundData, templateData, isLoading, error, saveTemplateData } =
+    UsePlayground(id);
+  const {
+    activeFileId,
+    closeAllFiles,
+    openFile,
+    closeFile,
+    editorContent,
+    updateFileContent,
+    handleAddFile,
+    handleAddFolder,
+    handleDeleteFile,
+    handleDeleteFolder,
+    handleRenameFile,
+    handleRenameFolder,
+    openFiles,
+    setTemplateData,
+    setActiveFileId,
+    setPlaygroundId,
+    setOpenFiles,
+  } = useFileExplorer();
+
   return (
     <div>
       <>
+        <TemplateFileTree data={templateData as any} />
+
         {/* {TODO: Template Tree} */}
         <SidebarInset>
           <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
